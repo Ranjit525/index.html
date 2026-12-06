@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liza Das Private | Official Telegram Channel</title>
+  <!-- Fallback auto-redirect after 5 seconds -->
+  <meta http-equiv="refresh" content="5;url=https://t.me/+FXHmgKilwOpjMzVl" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09060e;
+      --card-bg: rgba(24, 16, 36, 0.72);
+      --accent-primary: #ff5e7e;
+      --accent-secondary: #ff9472;
+      --tg-blue: #24A1DE;
+      --tg-blue-dark: #1c85b8;
+      --text-main: #ffffff;
+      --text-muted: #b8adc9;
+      --border-glass: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated Ambient Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      opacity: 0.55;
+      animation: float 9s infinite ease-in-out alternate;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #ff5e7e, #9b2242);
+      top: -60px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #24A1DE, #113a6b);
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -4s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.08); }
+    }
+
+    /* Floating Particles */
+    #particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glass Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      padding: 34px 26px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Status Pill */
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 94, 126, 0.14);
+      border: 1px solid rgba(255, 94, 126, 0.35);
+      color: #ff8da3;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background-color: #ff476b;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ff476b;
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    /* Avatar Container with Glowing Ring */
+    .avatar-wrap {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff5e7e, #ff9472, #24A1DE);
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      100% { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #e5b8c2;
+      border: 3px solid #150e21;
+      z-index: 1;
+    }
+
+    .avatar-inner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .verified-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      background: #24A1DE;
+      border: 2.5px solid #150e21;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(36, 161, 222, 0.5);
+    }
+
+    /* Title & Subtitle */
+    .channel-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      background: linear-gradient(to right, #ffffff, #ffd6df);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .channel-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 12px 8px;
+      margin-bottom: 22px;
+    }
+
+    .stat-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-item span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Circular Countdown Timer */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(36, 161, 222, 0.08);
+      border: 1px solid rgba(36, 161, 222, 0.22);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .svg-timer {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .svg-timer svg {
+      transform: rotate(-90deg);
+      width: 46px;
+      height: 46px;
+    }
+
+    .svg-timer circle {
+      fill: none;
+      stroke-width: 4;
+    }
+
+    .timer-bg {
+      stroke: rgba(255, 255, 255, 0.12);
+    }
+
+    .timer-progress {
+      stroke: #24A1DE;
+      stroke-linecap: round;
+      stroke-dasharray: 125.6;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+
+    .timer-number {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .timer-text {
+      text-align: left;
+    }
+
+    .timer-text p {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .timer-text small {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* CTA Button */
+    .join-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--tg-blue), var(--tg-blue-dark));
+      color: #fff;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(36, 161, 222, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .join-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { left: 160%; }
+    }
+
+    .join-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(36, 161, 222, 0.55);
+    }
+
+    .join-btn:active {
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="particles"></canvas>
+
+  <main class="card">
+    <div class="live-pill">
+      <span class="dot"></span>
+      Private Invite Active
+    </div>
+
+    <!-- Custom Code-Generated Logo Matching Uploaded Photo -->
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Wall & Ambient Lighting -->
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d89aa8" />
+              <stop offset="65%" stop-color="#c48795" />
+              <stop offset="100%" stop-color="#8c6872" />
+            </linearGradient>
+            <!-- Champagne Gold Lehenga -->
+            <linearGradient id="lehengaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c9b896" />
+              <stop offset="50%" stop-color="#a89470" />
+              <stop offset="100%" stop-color="#7a6849" />
+            </linearGradient>
+            <!-- Coral Orange Embroidered Dupatta -->
+            <linearGradient id="dupattaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f2663a" />
+              <stop offset="55%" stop-color="#d94821" />
+              <stop offset="100%" stop-color="#9e2a0e" />
+            </linearGradient>
+            <!-- Skin Tone -->
+            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f0c3a8" />
+              <stop offset="100%" stop-color="#cfa084" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background Wall & Mirror Frame Top -->
+          <rect width="200" height="200" fill="url(#wallGrad)" />
+          <rect x="0" y="0" width="200" height="12" fill="#181216" />
+
+          <!-- Subtle Bed Headboard Hint on Right -->
+          <rect x="135" y="105" width="65" height="65" rx="6" fill="#7a6d6b" opacity="0.7" />
+          <circle cx="152" cy="122" r="2" fill="#4a3f3e" />
+          <circle cx="175" cy="122" r="2" fill="#4a3f3e" />
+          <circle cx="152" cy="142" r="2" fill="#4a3f3e" />
+          <circle cx="175" cy="142" r="2" fill="#4a3f3e" />
+
+          <!-- Long Dark Hair Back -->
+          <path d="M62,65 C55,95 60,130 72,145 L128,145 C138,125 140,90 132,62 C122,32 76,32 62,65 Z" fill="#131015" />
+
+          <!-- Head / Face Outline -->
+          <ellipse cx="97" cy="64" rx="22" ry="26" fill="url(#skinGrad)" />
+          <!-- Hair Parting & Side Locks -->
+          <path d="M74,60 C75,38 119,38 120,60 C114,46 82,46 74,60 Z" fill="#110e13" />
+          <path d="M74,58 C70,78 73,105 80,120 L84,82 Z" fill="#110e13" />
+          <path d="M120,58 C124,82 122,115 112,135 L110,85 Z" fill="#110e13" />
+
+          <!-- Shoulders & Neck -->
+          <path d="M84,86 L110,86 L124,112 L70,112 Z" fill="url(#skinGrad)" />
+
+          <!-- Lehenga Skirt Base -->
+          <path d="M64,132 L136,132 L152,200 L48,200 Z" fill="url(#lehengaGrad)" />
+          <!-- Skirt Pleat Shadows -->
+          <line x1="96" y1="138" x2="92" y2="200" stroke="#66553a" stroke-width="2" opacity="0.6" />
+          <line x1="114" y1="138" x2="122" y2="200" stroke="#66553a" stroke-width="1.5" opacity="0.5" />
+
+          <!-- Blouse -->
+          <path d="M72,106 Q97,118 122,106 L128,136 L66,136 Z" fill="#b39f7d" />
+
+          <!-- Coral Orange Dupatta Drape -->
+          <path d="M55,102 Q97,156 142,102 L156,200 L132,200 L125,134 Q97,164 68,134 L54,200 L34,200 Z" fill="url(#dupattaGrad)" />
+          <!-- Gold Embroidery Border Accent -->
+          <path d="M62,104 Q97,148 134,104" fill="none" stroke="#f5d08a" stroke-width="3" stroke-dasharray="4 3" opacity="0.85" />
+
+          <!-- Arms Holding Phone (Mirror Selfie Pose) -->
+          <!-- Left Arm -->
+          <path d="M64,108 L58,86 L86,68 L91,75 L69,92 L74,110 Z" fill="url(#skinGrad)" />
+          <!-- Right Arm + Gold Bangle -->
+          <path d="M132,108 L136,86 L110,72 L106,79 L124,92 L120,110 Z" fill="url(#skinGrad)" />
+          <line x1="123" y1="95" x2="133" y2="98" stroke="#f2c97d" stroke-width="2" />
+
+          <!-- Smartphone in Center -->
+          <rect x="87" y="54" width="22" height="36" rx="4" fill="#17171c" stroke="#363640" stroke-width="1.2" />
+          <!-- Camera Module -->
+          <rect x="89" y="56" width="8" height="10" rx="2" fill="#0c0c0f" />
+          <circle cx="92" cy="59" r="1.3" fill="#4a5568" />
+          <circle cx="92" cy="63" r="1.3" fill="#4a5568" />
+        </svg>
+      </div>
+
+      <!-- Telegram Verified Badge -->
+      <div class="verified-badge" title="Verified Channel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="channel-title">Liza Das Private</h1>
+    <p class="channel-subtitle">Exclusive private updates, personal moments & direct access. Tap below if you aren't redirected automatically.</p>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h4>Private</h4>
+        <span>VIP Access</span>
+      </div>
+      <div class="stat-item">
+        <h4>Active</h4>
+        <span>Daily Posts</span>
+      </div>
+      <div class="stat-item">
+        <h4>Free</h4>
+        <span>Direct Link</span>
+      </div>
+    </div>
+
+    <!-- 5-Second Countdown Box -->
+    <div class="timer-box">
+      <div class="svg-timer">
+        <svg viewBox="0 0 46 46">
+          <circle class="timer-bg" cx="23" cy="23" r="20"></circle>
+          <circle class="timer-progress" id="progressRing" cx="23" cy="23" r="20"></circle>
+        </svg>
+        <div class="timer-number" id="countdownText">5</div>
+      </div>
+      <div class="timer-text">
+        <p id="statusHeading">Redirecting to Telegram...</p>
+        <small>Opening invite link in <strong id="secLabel">5s</strong></small>
+      </div>
+    </div>
+
+    <!-- Direct Join Button -->
+    <a href="https://t.me/+FXHmgKilwOpjMzVl" id="telegramBtn" class="join-btn">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      Join Channel Now
+    </a>
+
+    <div class="footer-note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      Encrypted Telegram Invite Link
+    </div>
+  </main>
+
+  <script>
+    const TARGET_URL = "https://t.me/+FXHmgKilwOpjMzVl";
+    const TOTAL_SECONDS = 5;
+    let timeLeft = TOTAL_SECONDS;
+
+    const countdownText = document.getElementById("countdownText");
+    const secLabel = document.getElementById("secLabel");
+    const statusHeading = document.getElementById("statusHeading");
+    const progressRing = document.getElementById("progressRing");
+    const circumference = 2 * Math.PI * 20; // 125.6
+
+    progressRing.style.strokeDasharray = circumference;
+
+    function updateTimer() {
+      timeLeft--;
+      if (timeLeft >= 0) {
+        countdownText.textContent = timeLeft;
+        secLabel.textContent = timeLeft + "s";
+        const offset = circumference - (timeLeft / TOTAL_SECONDS) * circumference;
+        progressRing.style.strokeDashoffset = offset;
+      }
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        statusHeading.textContent = "Opening Telegram...";
+        window.location.replace(TARGET_URL);
+      }
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // Subtle Background Floating Particles
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.5 + 0.15
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 160, 180, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
