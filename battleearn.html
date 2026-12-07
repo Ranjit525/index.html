@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>CRIMSON LOOT — Gaming Rewards & Wallet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-espresso: #0e0505;
+      --bg-coffee-dark: #180909;
+      --bg-coffee-card: #240d0d;
+      --bg-coffee-elevated: #321212;
+      --border-crimson: rgba(255, 46, 76, 0.28);
+      --border-gold: rgba(255, 193, 7, 0.35);
+      --accent-crimson: #ff2e4c;
+      --accent-amber: #ff8c00;
+      --accent-gold: #ffd700;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-espresso);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(168, 20, 42, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(82, 24, 16, 0.35) 0%, transparent 50%);
+      color: #f8ecec;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+      
+  
+  margin: 0 auto;
+}
+
+    
+
+    .font-gaming {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #170808 0%, #110505 55%, #190909 100%);
+      border-left: 1px solid rgba(255, 70, 90, 0.14);
+      border-right: 1px solid rgba(255, 70, 90, 0.14);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 46, 76, 0.08);
+      position: relative;
+      padding-bottom: 88px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140606;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4a1818;
+      border-radius: 99px;
+    }
+
+    /* Gaming Card Surfaces */
+    .coffee-card {
+      background: linear-gradient(145deg, rgba(44, 16, 16, 0.92), rgba(26, 9, 9, 0.96));
+      border: 1px solid var(--border-crimson);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 190, 190, 0.08);
+    }
+
+    .gold-glow-card {
+      background: linear-gradient(135deg, #3b1412 0%, #240b0b 55%, #38190d 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 170, 0, 0.12), inset 0 1px 0 rgba(255, 220, 120, 0.18);
+    }
+
+    .crimson-banner {
+      background: linear-gradient(125deg, #5e111b 0%, #340b0e 50%, #4d190f 100%);
+      border: 1px solid rgba(255, 77, 102, 0.42);
+      box-shadow: 0 12px 30px rgba(180, 16, 40, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Buttons */
+    .btn-gaming-crimson {
+      background: linear-gradient(180deg, #ff3b57 0%, #c8142e 100%);
+      border: 1px solid #ff7a8d;
+      box-shadow: 0 4px 15px rgba(255, 46, 76, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gaming-crimson:active {
+      transform: scale(0.96);
+    }
+
+    .btn-gaming-gold {
+      background: linear-gradient(180deg, #ffd43b 0%, #f59f00 100%);
+      color: #260d04;
+      border: 1px solid #fff3bf;
+      box-shadow: 0 4px 15px rgba(255, 183, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gaming-gold:active {
+      transform: scale(0.96);
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 46, 76, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 46, 76, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 46, 76, 0); }
+    }
+    .pulse-crimson {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes coinFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(360deg);
+      }
+    }
+    .coin-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: coinFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- TOP GAMING HEADER -->
+    <header class="sticky top-0 z-40 px-4 pt-3.5 pb-3 bg-[#150707]/95 backdrop-blur-md border-b border-[#ff2e4c]/20">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Player Avatar & Rank -->
+        <div class="flex items-center gap-2.5">
+          <div class="relative">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ff2e4c] via-[#7a1622] to-[#2b0c0c] p-[2px] shadow-lg shadow-[#ff2e4c]/20">
+              <div class="w-full h-full rounded-[14px] bg-[#1e0a0a] flex items-center justify-center overflow-hidden">
+                <!-- Custom SVG Gaming Samurai/Cyber Avatar -->
+                <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="18" fill="#2e1010"/>
+                  <path d="M10 17L20 9L30 17L28 28L20 32L12 28L10 17Z" fill="#ff2e4c" fill-opacity="0.22" stroke="#ff4d67" stroke-width="1.5"/>
+                  <path d="M14 19L18 21L14 22V19Z" fill="#ffd700"/>
+                  <path d="M26 19L22 21L26 22V19Z" fill="#ffd700"/>
+                  <path d="M16 26H24" stroke="#ff9e9e" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M13 11L20 6L27 11" stroke="#ffd700" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <span class="absolute -bottom-1 -right-1 px-1.5 py-[1px] text-[9px] font-extrabold font-gaming uppercase rounded-md bg-gradient-to-r from-[#ffd700] to-[#ff8c00] text-[#240a04] border border-[#fff3bf]">
+              VIP
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm font-bold text-[#fff1f1] leading-tight">Aryan_GamerX</h1>
+              <span class="text-[10px] font-gaming font-bold px-1.5 py-0.5 rounded bg-[#3b1515] text-[#ffb3b3] border border-[#ff2e4c]/30">LVL 14</span>
+            </div>
+            <!-- XP Progress Bar -->
+            <div class="mt-1 flex items-center gap-1.5">
+              <div class="w-20 h-1.5 rounded-full bg-[#2c1010] overflow-hidden border border-[#ff2e4c]/20">
+                <div class="h-full w-[72%] bg-gradient-to-r from-[#ff2e4c] to-[#ffd700] rounded-full"></div>
+              </div>
+              <span class="text-[10px] text-[#c99b9b] font-medium">720/1000 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Wallet Balance Pill -->
+        <button onclick="switchTab('wallet')" class="group flex items-center gap-2 pl-2.5 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#361212] to-[#240b0b] border border-[#ffd700]/45 shadow-md shadow-black/50 hover:border-[#ffd700] transition-all active:scale-95">
+          <!-- Gold Rupee Coin SVG -->
+          <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-[#ffe066] via-[#f59f00] to-[#b85d00] flex items-center justify-center shadow-inner border border-[#fff3bf]">
+            <span class="font-gaming font-extrabold text-sm text-[#2b0f03]">₹</span>
+          </div>
+          <div class="text-left">
+            <div class="text-[9px] uppercase tracking-wider text-[#e5b887] font-semibold leading-none">Wallet</div>
+            <div class="font-gaming font-extrabold text-base text-[#ffd700] leading-tight tracking-wide">
+              ₹<span id="header-balance">142.00</span>
+            </div>
+          </div>
+          <div class="w-5 h-5 rounded-lg bg-[#ff2e4c] text-white flex items-center justify-center ml-0.5 shadow">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="px-4 pt-4 space-y-4">
+
+      <!-- ==================== TAB 1: HOME / GAMING QUESTS ==================== -->
+      <section id="tab-home" class="tab-view active space-y-4">
+        
+        <!-- HERO DAILY ARENA LOOT BANNER -->
+        <div class="crimson-banner rounded-3xl p-4 relative overflow-hidden">
+          <!-- Decorative Grid Glow -->
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-[#ff2e4c]/25 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-6 -bottom-8 w-28 h-28 rounded-full bg-[#ffd700]/15 blur-xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between gap-3 relative z-10">
+            <div class="space-y-1.5 flex-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1f0808]/80 border border-[#ffd700]/40">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#ffd700] animate-ping"></span>
+                <span class="text-[10px] font-gaming font-bold uppercase tracking-wider text-[#ffd700]">Daily Arena Loot</span>
+              </div>
+              <h2 class="font-gaming text-2xl font-extrabold text-white leading-none tracking-wide">
+                CLAIM FREE <span class="text-[#ffd700]">₹5.00</span> BONUS
+              </h2>
+              <p class="text-xs text-[#ecc4c4] leading-relaxed">
+                रोज़ लॉगिन करें और अपना इंस्टेंट गेमिंग चेस्ट अनलॉक करें।
+              </p>
+              <div class="pt-1">
+                <button id="daily-claim-btn" onclick="claimDailyBonus(this)" class="btn-gaming-gold px-4 py-2 rounded-xl font-gaming font-extrabold text-sm uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                  </svg>
+                  <span id="daily-claim-text">Claim ₹5 Loot</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Gaming Treasure Chest & Coins SVG -->
+            <div class="w-24 h-24 flex-shrink-0 animate-float flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_8px_14px_rgba(255,180,0,0.35)]">
+                <!-- Glow Aura -->
+                <circle cx="50" cy="52" r="38" fill="url(#chestGlow)" opacity="0.5"/>
+                <!-- Chest Lid -->
+                <path d="M18 42C18 28 32 22 50 22C68 22 82 28 82 42H18Z" fill="#7c1d18" stroke="#ffd700" stroke-width="2.5"/>
+                <!-- Chest Base -->
+                <rect x="20" y="42" width="60" height="36" rx="6" fill="#4a110e" stroke="#ffd700" stroke-width="2.5"/>
+                <!-- Gold Straps -->
+                <rect x="30" y="24" width="6" height="54" fill="#f59f00"/>
+                <rect x="64" y="24" width="6" height="54" fill="#f59f00"/>
+                <!-- Center Lock Emblem -->
+                <rect x="42" y="36" width="16" height="16" rx="4" fill="#ffd700" stroke="#4a110e" stroke-width="2"/>
+                <circle cx="50" cy="44" r="2.5" fill="#4a110e"/>
+                <!-- Floating Coins -->
+                <circle cx="22" cy="20" r="6" fill="#ffd700" stroke="#b85d00" stroke-width="1.5"/>
+                <text x="22" y="23" text-anchor="middle" font-size="8" font-weight="bold" fill="#3b1204">₹</text>
+                <circle cx="79" cy="18" r="7" fill="#ffd700" stroke="#b85d00" stroke-width="1.5"/>
+                <text x="79" y="21" text-anchor="middle" font-size="9" font-weight="bold" fill="#3b1204">₹</text>
+                <defs>
+                  <radialGradient id="chestGlow">
+                    <stop offset="0%" stop-color="#ffd700"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK STATS & REFER MINI STRIP -->
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="switchTab('refer')" class="gold-glow-card rounded-2xl p-3 cursor-pointer active:scale-95 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ffd700]">Mega Refer</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#ff2e4c] text-white text-[10px] font-gaming font-bold">HOT</span>
+            </div>
+            <div class="font-gaming text-xl font-extrabold text-white mt-0.5">₹60 / Invite</div>
+            <div class="text-[11px] text-[#d9b3b3] mt-0.5 flex items-center gap-1">
+              <span>हर रेफर पर ₹60 पाएं</span>
+              <svg class="w-3 h-3 text-[#ffd700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+
+          <div onclick="switchTab('wallet')" class="coffee-card rounded-2xl p-3 cursor-pointer active:scale-95 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#ff8fa3]">Instant UPI</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#2e1010] text-[#4ade80] border border-[#4ade80]/30 text-[10px] font-gaming font-bold">LIVE</span>
+            </div>
+            <div class="font-gaming text-xl font-extrabold text-white mt-0.5">Min ₹15</div>
+            <div class="text-[11px] text-[#d9b3b3] mt-0.5 flex items-center gap-1">
+              <span>तुरंत बैंक / UPI में</span>
+              <svg class="w-3 h-3 text-[#ff4d67]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAMING TASKS / QUESTS SECTION -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-xl bg-[#ff2e4c]/20 border border-[#ff2e4c]/40 flex items-center justify-center text-[#ff2e4c]">
+                <!-- Gamepad SVG Icon -->
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/>
+                  <line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/>
+                  <rect x="2" y="6" width="20" height="12" rx="4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-gaming text-lg font-extrabold text-white leading-none tracking-wide">ACTIVE GAMING QUESTS</h3>
+                <p class="text-[11px] text-[#b88a8a]">टास्क पूरा करें और सीधे वॉलेट में रुपये पाएं</p>
+              </div>
+            </div>
+            <span id="tasks-counter" class="text-xs font-gaming font-bold px-2.5 py-1 rounded-xl bg-[#2a0f0f] border border-[#ff2e4c]/30 text-[#ffd700]">
+              5 Available
+            </span>
+          </div>
+
+          <!-- Dynamic Task Cards Container -->
+          <div id="task-list" class="space-y-2.5">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: REFER & EARN (₹60 PER REFER) ==================== -->
+      <section id="tab-refer" class="tab-view space-y-4">
+        <div class="gold-glow-card rounded-3xl p-5 text-center relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#ffd700] to-transparent"></div>
+          
+          <!-- Trophy & Coins SVG -->
+          <div class="w-20 h-20 mx-auto mb-2 animate-float">
+            <svg viewBox="0 0 80 80" class="w-full h-full">
+              <circle cx="40" cy="40" r="34" fill="#ff2e4c" fill-opacity="0.15"/>
+              <path d="M24 18H56V32C56 41 49 48 40 48C31 48 24 41 24 32V18Z" fill="url(#trophyGold)" stroke="#fff3bf" stroke-width="1.8"/>
+              <path d="M24 22H16C16 30 19 35 24 36" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M56 22H64C64 30 61 35 56 36" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="36" y="48" width="8" height="10" fill="#f59f00"/>
+              <rect x="28" y="58" width="24" height="6" rx="3" fill="#ffd700"/>
+              <text x="40" y="36" text-anchor="middle" font-family="Rajdhani" font-weight="800" font-size="16" fill="#2b0d03">₹60</text>
+              <defs>
+                <linearGradient id="trophyGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe066"/>
+                  <stop offset="100%" stop-color="#e67700"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <span class="inline-block px-3 py-1 rounded-full bg-[#ff2e4c]/20 border border-[#ff2e4c]/40 text-[#ff8fa3] text-[11px] font-gaming font-bold uppercase tracking-wider">
+            Squad Recruitment Bonus
+          </span>
+          <h2 class="font-gaming text-3xl font-extrabold text-white mt-1.5">
+            REFER & EARN <span class="text-[#ffd700]">₹60.00</span>
+          </h2>
+          <p class="text-xs text-[#dfc0c0] mt-1 max-w-xs mx-auto leading-relaxed">
+            अपने दोस्तों को गेमिंग स्क्वाड में इनवाइट करें। हर सफल रेफर पर सीधे <strong class="text-[#ffd700]">₹60</strong> आपके वॉलेट में जुड़ेंगे!
+          </p>
+
+          <!-- Referral Code Box -->
+          <div class="mt-4 p-3 rounded-2xl bg-[#160707] border border-dashed border-[#ffd700]/50 flex items-center justify-between gap-2">
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider text-[#b38b8b]">Your Squad Code</div>
+              <div id="ref-code-text" class="font-gaming text-xl font-extrabold text-[#ffd700] tracking-widest">CRIMSON60</div>
+            </div>
+            <button onclick="copyReferralCode()" class="btn-gaming-gold px-4 py-2.5 rounded-xl font-gaming font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+
+          <!-- Demo Invite Simulator Button -->
+          <button onclick="simulateFriendJoin(this)" class="mt-3 w-full py-2.5 rounded-xl bg-[#2e1111] hover:bg-[#3d1616] border border-[#ff2e4c]/40 text-xs font-semibold text-[#ffccd5] flex items-center justify-center gap-2 transition active:scale-98">
+            <svg class="w-4 h-4 text-[#ffd700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+            </svg>
+            <span>Simulate Friend Join (+₹60 Instant Credit)</span>
+          </button>
+        </div>
+
+        <!-- Referral Stats -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="coffee-card rounded-2xl p-3.5 text-center">
+            <div class="text-[11px] text-[#c79c9c]">Total Squad Invites</div>
+            <div id="ref-count" class="font-gaming text-2xl font-extrabold text-white mt-0.5">3 Friends</div>
+          </div>
+          <div class="coffee-card rounded-2xl p-3.5 text-center">
+            <div class="text-[11px] text-[#c79c9c]">Referral Earnings</div>
+            <div class="font-gaming text-2xl font-extrabold text-[#ffd700] mt-0.5">₹<span id="ref-earned">180.00</span></div>
+          </div>
+        </div>
+
+        <!-- How it works steps -->
+        <div class="coffee-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-gaming text-base font-bold text-white uppercase tracking-wide">How ₹60 Bonus Works</h3>
+          <div class="space-y-2.5 text-xs text-[#dfc2c2]">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-[#ff2e4c] text-white font-gaming font-bold flex items-center justify-center flex-shrink-0">1</span>
+              <span>अपना यूनिक रेफरल कोड या लिंक दोस्तों के साथ शेयर करें।</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-[#ff8c00] text-[#240b04] font-gaming font-bold flex items-center justify-center flex-shrink-0">2</span>
+              <span>दोस्त ऐप डाउनलोड करके पहला गेमिंग टास्क पूरा करेगा।</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-[#ffd700] text-[#240b04] font-gaming font-bold flex items-center justify-center flex-shrink-0">3</span>
+              <span>आपको तुरंत <strong class="text-[#ffd700]">₹60.00</strong> मिलेंगे जिसे आप ₹15+ होने पर निकाल सकते हैं।</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: WALLET & WITHDRAWAL ==================== -->
+      <section id="tab-wallet" class="tab-view space-y-4">
+        
+        <!-- Main Wallet Balance Card -->
+        <div class="gold-glow-card rounded-3xl p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-[#e6c29f]">
+                <svg class="w-4 h-4 text-[#ffd700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+                </svg>
+                <span>Available Gaming Balance</span>
+              </div>
+              <div class="font-gaming text-4xl font-extrabold text-[#ffd700] mt-1 tracking-tight">
+                ₹<span id="wallet-main-balance">142.00</span>
+              </div>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-[#1c0808]/90 border border-[#ffd700]/40 text-right">
+              <div class="text-[9px] uppercase text-[#c99b9b]">Min Withdraw</div>
+              <div class="font-gaming text-sm font-extrabold text-[#4ade80]">₹15.00</div>
+            </div>
+          </div>
+
+          <!-- Summary Strip: Total Earned vs Total Withdrawn (₹68) -->
+          <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3.5 border-t border-[#ffd700]/20">
+            <div class="bg-[#190707]/75 rounded-xl p-2.5 border border-white/5">
+              <div class="text-[10px] text-[#bda0a0]">Total Lifetime Earned</div>
+              <div class="font-gaming text-lg font-bold text-white">₹<span id="total-earned">210.00</span></div>
+            </div>
+            <div class="bg-[#190707]/75 rounded-xl p-2.5 border border-[#4ade80]/25">
+              <div class="text-[10px] text-[#bda0a0]">Total Withdrawn (4 Payouts)</div>
+              <div class="font-gaming text-lg font-bold text-[#4ade80]">₹<span id="total-withdrawn">68.00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant UPI Withdrawal Form -->
+        <div class="coffee-card rounded-3xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-gaming text-lg font-extrabold text-white tracking-wide">INSTANT UPI WITHDRAWAL</h3>
+            <span class="text-[11px] font-semibold text-[#ffd700] bg-[#3b1515] px-2 py-0.5 rounded-lg border border-[#ffd700]/30">
+              Min ₹15
+            </span>
+          </div>
+
+          <!-- Quick Amount Chips -->
+          <div>
+            <label class="block text-[11px] text-[#cfa8a8] mb-1.5">Select Amount (₹15 Minimum)</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="selectWithdrawAmount(15)" class="amt-chip py-2 rounded-xl font-gaming font-bold text-sm bg-[#1c0909] border border-[#ff2e4c]/35 text-white hover:border-[#ffd700] transition">₹15</button>
+              <button type="button" onclick="selectWithdrawAmount(20)" class="amt-chip py-2 rounded-xl font-gaming font-bold text-sm bg-[#1c0909] border border-[#ff2e4c]/35 text-white hover:border-[#ffd700] transition">₹20</button>
+              <button type="button" onclick="selectWithdrawAmount(50)" class="amt-chip py-2 rounded-xl font-gaming font-bold text-sm bg-[#1c0909] border border-[#ff2e4c]/35 text-white hover:border-[#ffd700] transition">₹50</button>
+              <button type="button" onclick="selectWithdrawAmount(100)" class="amt-chip py-2 rounded-xl font-gaming font-bold text-sm bg-[#1c0909] border border-[#ff2e4c]/35 text-white hover:border-[#ffd700] transition">₹100</button>
+            </div>
+          </div>
+
+          <!-- Amount & UPI Inputs -->
+          <div class="space-y-2.5">
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-gaming font-bold text-lg text-[#ffd700]">₹</span>
+              <input id="withdraw-amount" type="number" min="15" value="20" placeholder="Enter amount (Min ₹15)"
+                class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-[#140606] border border-[#ff2e4c]/35 text-white font-gaming font-bold text-base focus:outline-none focus:border-[#ffd700]" />
+            </div>
+
+            <div class="relative">
+              <input id="upi-input" type="text" value="aryan.gamer@okicici" placeholder="Enter your UPI ID (e.g. name@upi)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#140606] border border-[#ff2e4c]/35 text-sm text-white focus:outline-none focus:border-[#ffd700]" />
+            </div>
+          </div>
+
+          <button onclick="processWithdrawal()" class="btn-gaming-crimson w-full py-3 rounded-2xl font-gaming font-extrabold text-base uppercase tracking-wider text-white flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <span>Withdraw Cash Now</span>
+          </button>
+        </div>
+
+        <!-- RECENT WITHDRAWALS HISTORY (4 Withdrawals totaling ₹68) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-gaming text-base font-extrabold text-white uppercase tracking-wide">
+              Recent Withdrawals History
+            </h3>
+            <span class="text-[11px] font-semibold text-[#4ade80]">Total: ₹<span id="history-total-badge">68.00</span></span>
+          </div>
+
+          <div id="withdrawal-history-list" class="space-y-2">
+            <!-- Populated by JS with 4 withdrawals: ₹20, ₹18, ₹15, ₹15 = ₹68 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ARENA RANK / PROFILE ==================== -->
+      <section id="tab-rank" class="tab-view space-y-4">
+        <div class="coffee-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-gaming text-xl font-extrabold text-white">ARENA LEADERBOARD</h3>
+              <p class="text-xs text-[#c79c9c]">टॉप गेमिंग अर्नर्स इस हफ्ते</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-[#ffd700]/15 border border-[#ffd700]/40 text-[#ffd700] font-gaming font-bold text-xs">
+              SEASON 08
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <!-- Rank 1 -->
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-[#3d1712] to-[#230b0b] border border-[#ffd700]/40">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-xl bg-[#ffd700] text-[#260d04] font-gaming font-extrabold flex items-center justify-center">1</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Rudra_Slayer99</div>
+                  <div class="text-[10px] text-[#ffd700]">42 Referrals • Pro Hunter</div>
+                </div>
+              </div>
+              <div class="font-gaming font-extrabold text-base text-[#ffd700]">₹2,640</div>
+            </div>
+
+            <!-- Rank 2 -->
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#1f0a0a] border border-white/10">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-xl bg-[#d1d5db] text-[#1f0a0a] font-gaming font-extrabold flex items-center justify-center">2</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Kabir_OP</div>
+                  <div class="text-[10px] text-[#c79c9c]">29 Referrals • Elite</div>
+                </div>
+              </div>
+              <div class="font-gaming font-extrabold text-base text-white">₹1,890</div>
+            </div>
+
+            <!-- Rank 3 -->
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#1f0a0a] border border-white/10">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-xl bg-[#d97706] text-white font-gaming font-extrabold flex items-center justify-center">3</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Zoya_Queen</div>
+                  <div class="text-[10px] text-[#c79c9c]">21 Referrals • Warrior</div>
+                </div>
+              </div>
+              <div class="font-gaming font-extrabold text-base text-white">₹1,350</div>
+            </div>
+
+            <!-- Current User Highlight -->
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#341114] border border-[#ff2e4c]/50">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-xl bg-[#ff2e4c] text-white font-gaming font-extrabold flex items-center justify-center">#18</span>
+                <div>
+                  <div class="text-sm font-bold text-white">Aryan_GamerX (You)</div>
+                  <div class="text-[10px] text-[#ff8fa3]">4 Withdrawals Done (₹68)</div>
+                </div>
+              </div>
+              <div class="font-gaming font-extrabold text-base text-[#ffd700]">₹<span id="rank-user-earned">210</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM GAMING NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-40 bg-[#160707]/95 backdrop-blur-lg border-t border-[#ff2e4c]/25 px-3 py-2">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn active flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#ffd700] bg-[#2e1010] border border-[#ffd700]/30 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Quests</span>
+        </button>
+
+        <button onclick="switchTab('refer')" data-nav="refer" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#b88a8a] hover:text-white transition relative">
+          <span class="absolute -top-1 right-2 px-1.5 py-[1px] rounded-full bg-[#ff2e4c] text-white text-[8px] font-gaming font-bold">₹60</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Refer ₹60</span>
+        </button>
+
+        <button onclick="switchTab('wallet')" data-nav="wallet" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#b88a8a] hover:text-white transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Wallet</span>
+        </button>
+
+        <button onclick="switchTab('rank')" data-nav="rank" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#b88a8a] hover:text-white transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Rank</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- CUSTOM GAMING TOAST / NOTIFICATION BANNER -->
+    <div id="gaming-toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[390px] pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+      <div class="rounded-2xl bg-gradient-to-r from-[#3a1214] to-[#230a0a] border border-[#ffd700] px-4 py-3 shadow-2xl flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-[#ffd700] text-[#260d04] flex items-center justify-center font-gaming font-extrabold text-base flex-shrink-0">
+          ₹
+        </div>
+        <div class="text-xs font-semibold text-white" id="toast-message">
+          Reward Credited!
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      balance: 142.00,       // Current available wallet balance in ₹
+      totalEarned: 210.00,   // Total earned (142 available + 68 withdrawn)
+      totalWithdrawn: 68.00, // 4 previous withdrawals = ₹68
+      referralCount: 3,
+      referralEarned: 180.00,
+      dailyClaimed: false,
+      tasks: [
+        {
+          id: 't1',
+          title: 'Play Arena Mini-Battle (3 Mins)',
+          subtitle: 'गेम खेलें और तुरंत कॉइन्स जीतें',
+          reward: 15,
+          badge: 'INSTANT',
+          iconType: 'sword',
+          completed: false
+        },
+        {
+          id: 't2',
+          title: 'Install & Open Rummy/Ludo Arena',
+          subtitle: 'रजिस्टर करें और वेलकम रिवॉर्ड पाएं',
+          reward: 25,
+          badge: 'HIGH PAY',
+          iconType: 'controller',
+          completed: false
+        },
+        {
+          id: 't3',
+          title: 'Join Official Crimson Guild',
+          subtitle: 'टेलीग्राम चैनल जॉइन करें',
+          reward: 10,
+          badge: 'EASY',
+          iconType: 'shield',
+          completed: false
+        },
+        {
+          id: 't4',
+          title: 'Spin the Royal Fire Wheel',
+          subtitle: 'डेली लकी स्पिन चैलेंज पूरा करें',
+          reward: 12,
+          badge: 'BONUS',
+          iconType: 'gem',
+          completed: false
+        },
+        {
+          id: 't5',
+          title: 'Watch Esports Trailer (30 Sec)',
+          subtitle: 'वीडियो देखें और वॉलेट भरें',
+          reward: 5,
+          badge: 'QUICK',
+          iconType: 'play',
+          completed: false
+        }
+      ],
+      // 4 Recent Withdrawals totaling ₹68 (₹20 + ₹18 + ₹15 + ₹15 = ₹68)
+      withdrawals: [
+        { id: 'WD9041', amount: 20.00, method: 'UPI • aryan.gamer@okicici', date: 'Today, 10:15 AM', status: 'Success' },
+        { id: 'WD8892', amount: 18.00, method: 'UPI • aryan.gamer@okicici', date: 'Yesterday, 06:40 PM', status: 'Success' },
+        { id: 'WD8710', amount: 15.00, method: 'UPI • aryan.gamer@okicici', date: '05 Dec, 02:18 PM', status: 'Success' },
+        { id: 'WD8544', amount: 15.00, method: 'UPI • aryan.gamer@okicici', date: '03 Dec, 08:05 PM', status: 'Success' }
+      ]
+    };
+
+    // ==================== SVG ICON HELPER ====================
+    function getTaskIconSVG(type) {
+      switch (type) {
+        case 'sword':
+          return `<svg class="w-6 h-6 text-[#ffd700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>`;
+        case 'controller':
+          return `<svg class="w-6 h-6 text-[#ff4d67]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>`;
+        case 'shield':
+          return `<svg class="w-6 h-6 text-[#ff9e00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
+        case 'gem':
+          return `<svg class="w-6 h-6 text-[#ffd700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="12" y1="22" x2="12" y2="9"/><line x1="2" y1="9" x2="22" y2="9"/></svg>`;
+        default:
+          return `<svg class="w-6 h-6 text-[#ff6b81]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+      }
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function updateAllBalances() {
+      document.getElementById('header-balance').textContent = state.balance.toFixed(2);
+      document.getElementById('wallet-main-balance').textContent = state.balance.toFixed(2);
+      document.getElementById('total-earned').textContent = state.totalEarned.toFixed(2);
+      document.getElementById('total-withdrawn').textContent = state.totalWithdrawn.toFixed(2);
+      document.getElementById('history-total-badge').textContent = state.totalWithdrawn.toFixed(2);
+      document.getElementById('rank-user-earned').textContent = Math.round(state.totalEarned);
+      document.getElementById('ref-count').textContent = `${state.referralCount} Friends`;
+      document.getElementById('ref-earned').textContent = state.referralEarned.toFixed(2);
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('task-list');
+      const remaining = state.tasks.filter(t => !t.completed).length;
+      document.getElementById('tasks-counter').textContent = `${remaining} Available`;
+
+      container.innerHTML = state.tasks.map(task => `
+        <div class="coffee-card rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-all ${task.completed ? 'opacity-65' : 'hover:border-[#ffd700]/50'}">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3b1515] to-[#1a0707] border border-[#ff2e4c]/30 flex items-center justify-center flex-shrink-0 shadow-inner">
+              ${getTaskIconSVG(task.iconType)}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-[1px] rounded text-[9px] font-gaming font-bold bg-[#ff2e4c]/20 text-[#ff8fa3] border border-[#ff2e4c]/30">
+                  ${task.badge}
+                </span>
+                <span class="font-gaming font-extrabold text-xs text-[#ffd700]">+₹${task.reward}.00</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">${task.title}</h4>
+              <p class="text-[11px] text-[#b88a8a] truncate">${task.subtitle}</p>
+            </div>
+          </div>
+
+          <button
+            onclick="completeTask('${task.id}', this)"
+            ${task.completed ? 'disabled' : ''}
+            class="flex-shrink-0 px-3.5 py-2 rounded-xl font-gaming font-extrabold text-xs uppercase tracking-wider flex items-center gap-1 ${
+              task.completed
+                ? 'bg-[#1f2e1f] text-[#4ade80] border border-[#4ade80]/30 cursor-default'
+                : 'btn-gaming-gold'
+            }">
+            ${task.completed
+              ? `<span>Claimed</span>`
+              : `<span>+₹${task.reward}</span>`
+            }
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderWithdrawals() {
+      const container = document.getElementById('withdrawal-history-list');
+      container.innerHTML = state.withdrawals.map(item => `
+        <div class="coffee-card rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#162b1b] border border-[#4ade80]/35 flex items-center justify-center text-[#4ade80] flex-shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-white">${item.method}</span>
+              </div>
+              <div class="text-[10px] text-[#b38989] mt-0.5">${item.date} • ID: ${item.id}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-gaming font-extrabold text-base text-[#4ade80]">-₹${item.amount.toFixed(2)}</div>
+            <span class="inline-block px-1.5 py-[1px] rounded bg-[#4ade80]/15 text-[#4ade80] text-[9px] font-bold uppercase">
+              ${item.status}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== INTERACTIONS & ANIMATIONS ====================
+    function spawnCoinBurst(originEl) {
+      const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 20, height: 20 };
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 10; i++) {
+        const coin = document.createElement('div');
+        coin.className = 'coin-particle';
+        coin.style.left = `${startX}px`;
+        coin.style.top = `${startY}px`;
+        const angle = (Math.PI * 2 * i) / 10;
+        const dist = 50 + Math.random() * 65;
+        coin.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        coin.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+        coin.innerHTML = `<div class="w-5 h-5 rounded-full bg-gradient-to-br from-[#ffe066] to-[#f59f00] border border-[#fff3bf] flex items-center justify-center text-[10px] font-extrabold text-[#2b0d03] shadow-lg">₹</div>`;
+        document.body.appendChild(coin);
+        setTimeout(() => coin.remove(), 900);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('gaming-toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function claimDailyBonus(btn) {
+      if (state.dailyClaimed) return;
+      state.dailyClaimed = true;
+      state.balance += 5;
+      state.totalEarned += 5;
+      updateAllBalances();
+      spawnCoinBurst(btn);
+
+      btn.disabled = true;
+      btn.classList.remove('btn-gaming-gold');
+      btn.classList.add('bg-[#243824]', 'text-[#4ade80]', 'border', 'border-[#4ade80]/40');
+      document.getElementById('daily-claim-text').textContent = 'Claimed ₹5 ✓';
+      showToast('Daily Arena Loot: +₹5.00 आपके वॉलेट में जुड़ गए!');
+    }
+
+    function completeTask(taskId, btnEl) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task || task.completed) return;
+
+      task.completed = true;
+      state.balance += task.reward;
+      state.totalEarned += task.reward;
+      spawnCoinBurst(btnEl);
+      updateAllBalances();
+      renderTasks();
+      showToast(`Quest Complete! +₹${task.reward}.00 वॉलेट में क्रेडिट हुए।`);
+    }
+
+    function copyReferralCode() {
+      const text = 'Join Crimson Loot Gaming App & Earn Cash! Use Code: CRIMSON60 -> https://crimsonloot.app/invite/CRIMSON60';
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Referral Link कॉपी हो गया! हर रेफर पर ₹60 पाएं।');
+    }
+
+    function simulateFriendJoin(btnEl) {
+      state.referralCount += 1;
+      state.referralEarned += 60;
+      state.balance += 60;
+      state.totalEarned += 60;
+      spawnCoinBurst(btnEl);
+      updateAllBalances();
+      showToast('बधाई हो! नया दोस्त जुड़ा — +₹60.00 रेफर बोनस मिला!');
+    }
+
+    function selectWithdrawAmount(amt) {
+      document.getElementById('withdraw-amount').value = amt;
+    }
+
+    function processWithdrawal() {
+      const amtInput = document.getElementById('withdraw-amount');
+      const upiInput = document.getElementById('upi-input');
+      const amount = parseFloat(amtInput.value);
+      const upi = upiInput.value.trim();
+
+      if (isNaN(amount) || amount < 15) {
+        showToast('Minimum Withdrawal ₹15.00 है! कृपया ₹15 या अधिक डालें।');
+        return;
+      }
+      if (amount > state.balance) {
+        showToast('वॉलेट में पर्याप्त बैलेंस नहीं है! पहले टास्क या रेफर करें।');
+        return;
+      }
+      if (!upi || !upi.includes('@')) {
+        showToast('कृपया सही UPI ID दर्ज करें (जैसे: name@upi)');
+        return;
+      }
+
+      state.balance -= amount;
+      state.totalWithdrawn += amount;
+      const randomId = 'WD' + Math.floor(9100 + Math.random() * 899);
+
+      state.withdrawals.unshift({
+        id: randomId,
+        amount: amount,
+        method: `UPI • ${upi}`,
+        date: 'Just Now',
+        status: 'Success'
+      });
+
+      updateAllBalances();
+      renderWithdrawals();
+      showToast(`₹${amount.toFixed(2)} का UPI विड्रॉल सफल रहा!`);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('text-[#ffd700]', 'bg-[#2e1010]', 'border', 'border-[#ffd700]/30');
+          btn.classList.remove('text-[#b88a8a]');
+        } else {
+          btn.classList.remove('text-[#ffd700]', 'bg-[#2e1010]', 'border', 'border-[#ffd700]/30');
+          btn.classList.add('text-[#b88a8a]');
+        }
+      });
+    }
+
+    // ==================== INITIALIZE APP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAllBalances();
+      renderTasks();
+      renderWithdrawals();
+    });
+  </script>
+</body>
+</html>
